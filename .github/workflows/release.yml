@@ -34,24 +34,34 @@ jobs:
       - name: Prepare signing keystore
         run: |
           if [ -f "debug.keystore.base64" ]; then
-            tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
-          elif [ ! -f "debug.keystore" ]; then
-            keytool -genkeypair -v \
-              -keystore debug.keystore \
-              -storepass android \
+            tr -d '\r\n' < debug.keystore.base64 | base64 -d > release-ci.jks
+            keytool -changealias \
               -alias androiddebugkey \
+              -destalias upload \
+              -keystore release-ci.jks \
+              -storepass android \
+              -keypass android
+          else
+            keytool -genkeypair -v \
+              -keystore release-ci.jks \
+              -storepass android \
+              -alias upload \
               -keypass android \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
+              -dname "CN=JackTerm,O=JackTerm,C=ID"
           fi
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Build shrunk Release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release-ci.jks
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
+        run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Prepare release asset and version tag
         id: meta
@@ -64,7 +74,7 @@ jobs:
             TAG_NAME="v${VERSION_NAME}-b${{ github.run_number }}"
           fi
           mkdir -p release-assets
-          APK_SRC=$(find app/build/outputs/apk/debug -name "*.apk" | head -n1)
+          APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n1)
           APK_OUT="release-assets/JackTerm-${TAG_NAME}.apk"
           cp "$APK_SRC" "$APK_OUT"
           echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"

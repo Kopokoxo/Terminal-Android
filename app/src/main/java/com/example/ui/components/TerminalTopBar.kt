@@ -24,23 +24,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.Keyboard
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -138,7 +131,7 @@ fun TerminalTopBar(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Terminal,
+                        painter = painterResource(R.drawable.ic_terminal),
                         contentDescription = stringResource(R.string.cd_window_switcher),
                         tint = accent,
                         modifier = Modifier.size(16.dp),
@@ -211,7 +204,7 @@ fun TerminalTopBar(
                 modifier = Modifier.testTag("toggle_keyboard_button"),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Keyboard,
+                    painter = painterResource(R.drawable.ic_keyboard),
                     contentDescription = stringResource(R.string.cd_toggle_keyboard),
                     tint = chromeFg,
                 )
@@ -235,7 +228,7 @@ fun TerminalTopBar(
                 ) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_window_list)) },
-                        leadingIcon = { Icon(Icons.Outlined.Layers, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_layers), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onWindowSwitcherClick()
@@ -243,7 +236,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_quick_commands)) },
-                        leadingIcon = { Icon(Icons.Outlined.Bolt, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_bolt), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onOpenQuickCommands()
@@ -251,7 +244,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_find)) },
-                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onOpenSearch()
@@ -267,7 +260,7 @@ fun TerminalTopBar(
                                 )
                             )
                         },
-                        leadingIcon = { Icon(Icons.Outlined.SelectAll, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_select_all), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onToggleSelectionMode()
@@ -275,7 +268,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_copy_all)) },
-                        leadingIcon = { Icon(Icons.Outlined.ContentCopy, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_content_copy), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onCopyAll()
@@ -283,7 +276,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_paste)) },
-                        leadingIcon = { Icon(Icons.Outlined.ContentPaste, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_content_paste), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onPaste()
@@ -292,7 +285,7 @@ fun TerminalTopBar(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_send_output)) },
                         leadingIcon = {
-                            Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = null)
+                            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
                         },
                         onClick = {
                             menuExpanded = false
@@ -306,7 +299,7 @@ fun TerminalTopBar(
                                 "${stringResource(R.string.menu_toggle_keys)} (${if (isExtraKeysVisible) "Aktif" else "Mati"})"
                             )
                         },
-                        leadingIcon = { Icon(Icons.Outlined.Tune, contentDescription = null) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_tune), contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onToggleExtraKeys()
@@ -314,7 +307,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_preferences)) },
-                        leadingIcon = { Icon(Icons.Outlined.Settings, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Filled.Settings, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onOpenPreferences()
@@ -322,7 +315,7 @@ fun TerminalTopBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_reset_term)) },
-                        leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Filled.Refresh, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onResetTerminal()
@@ -367,7 +360,7 @@ fun TerminalTopBar(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Search,
+                    imageVector = Icons.Filled.Search,
                     contentDescription = null,
                     tint = chromeMuted,
                     modifier = Modifier.size(18.dp),
