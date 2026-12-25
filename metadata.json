@@ -1,0 +1,6 @@
+{
+  "name": "JackTerm",
+  "description": "Klon emulator terminal Android bergaya klasik Jackpal dengan banyak jendela, parser ANSI, tombol khusus Ctrl/Alt/Esc, dan shell lokal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
